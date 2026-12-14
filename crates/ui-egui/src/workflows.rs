@@ -7,6 +7,7 @@ pub(super) mod create_multiple_ui;
 pub(super) mod create_ui;
 pub(super) mod export_ui;
 pub(super) mod files;
+pub(super) mod image_extract_ui;
 pub(crate) mod job_count;
 pub(super) mod js_dialogs;
 pub(super) mod js_ui;

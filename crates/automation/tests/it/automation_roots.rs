@@ -247,6 +247,7 @@ fn tools_that_write_a_path_are_held_to_the_write_root() {
             ("doc_export_office", json!({"doc": 1, "path": file("export.docx")})),
             ("doc_export_data", json!({"doc": 1, "path": file("data.xfdf")})),
             ("doc_export_images", json!({"doc": 1, "folder": file("renders")})),
+            ("doc_export_page_images", json!({"doc": 1, "folder": file("page_images")})),
             ("doc_export_all_images", json!({"doc": 1, "folder": file("images")})),
             ("image_save", json!({"doc": 1, "page": 1, "image": 1, "path": file("image.png")})),
             ("measure_export", json!({"doc": 1, "out": file("measurements.csv")})),

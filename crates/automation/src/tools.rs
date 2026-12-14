@@ -1370,6 +1370,26 @@ pub fn tools() -> Vec<ToolDef> {
         t("doc_remove_marks", "Remove header & footer, Bates numbering, watermark, background or printer marks", "Remove every header and footer, watermark, background or printer marks PdfCraft (or a compatible tool) added. kind bates removes only the headers and footers marked as drawing Bates numbers (doc_header_footer with a Bates token, doc_bates_multi), leaving other headers and footers, but it takes the shrink the Bates numbers made room for, so a header kept from the same call can sit over full-size content, and a box holding both text and a Bates token goes whole; Bates numbers without that marker stay. Kind header_footer removes the ones PdfCraft (or a compatible tool) added as headers and footers before it marked them; Bates numbers drawn as ordinary page content (by other tools) stay under every kind. Undoable.")
             .destructive()
             .with(schema(json!({ "doc": doc(), "kind": { "type": "string", "enum": ["header_footer", "bates", "watermark", "background", "printer_marks"] } }), &["doc", "kind"])),
+        t("doc_export_page_images", "Export PDF pages as images", "Render selected pages to JPG, JPEG, PNG, or TIFF files in a folder, with configurable DPI or pixel size, optional aspect lock, per-file size limits, naming mode, and non-overwriting subfolder or file names.")
+            .cmd("export.image_extract")
+            .with(schema(
+                json!({
+                    "doc": doc(),
+                    "folder": { "type": "string", "minLength": 1, "description": "Destination folder where extracted images or subfolder are written." },
+                    "pages": pages("1-based page numbers to extract (default all pages)."),
+                    "format": { "type": "string", "enum": ["jpg", "jpeg", "png", "tif", "tiff"], "description": "Output raster format (default jpg)." },
+                    "dpi": { "type": "integer", "minimum": 36, "maximum": 1200, "description": "Target DPI 36-1200 (default 150)." },
+                    "quality": { "type": "integer", "minimum": 1, "maximum": 100, "description": "JPEG quality 1-100 (default 90)." },
+                    "width": { "type": "integer", "minimum": 1, "maximum": 8192, "description": "Optional explicit pixel width (up to 8192 px, 64 MP total)." },
+                    "height": { "type": "integer", "minimum": 1, "maximum": 8192, "description": "Optional explicit pixel height (up to 8192 px, 64 MP total)." },
+                    "lock_aspect": { "type": "boolean", "description": "Keep aspect ratio when sizing by pixels (default true)." },
+                    "size_limit_kb": { "type": "integer", "minimum": 1, "description": "Optional max size per file in KB (1024 bytes)." },
+                    "naming": { "type": "string", "enum": ["document", "page"], "description": "Filename pattern: document (<PdfName>_001, default) or page (Page_001)." },
+                    "subfolder": { "type": "boolean", "description": "Create a dedicated document subfolder (default true)." },
+                    "workers": { "type": "integer", "minimum": 1, "maximum": 8, "description": "Parallel worker threads 1-8 (default automatic)." }
+                }),
+                &["doc", "folder"],
+            )),
         t("doc_export_images", "Export pages as images", "Write pages as PNG, JPEG or TIFF files (`<name>_page_<n>.png|jpg|tif`) into a folder, at a resolution (default 150 dpi). JPEG and TIFF are flattened onto white paper. A page too large for the renderer at that resolution is drawn at the most it allows, listed in `lower_dpi` ({page, dpi}). Includes unsaved edits.")
             .cmd("export.image")
             .with(schema(

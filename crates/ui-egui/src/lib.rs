@@ -775,6 +775,8 @@ pub struct PdfCraftApp {
     /// A running export's progress.
     export_status: Option<std::sync::Arc<JobCount>>,
     pub(crate) export_jobs: export_ui::ExportJobs,
+    /// Pages-to-images left panel draft and run state.
+    pub image_extract: workflows::image_extract_ui::ImageExtractState,
     /// The saved Fill & Sign signature and initials (drawn, typed or an image).
     pub signature: Option<craft::review::SavedSignature>,
     pub initials: Option<craft::review::SavedSignature>,

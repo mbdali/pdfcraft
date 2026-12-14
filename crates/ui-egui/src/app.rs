@@ -271,6 +271,7 @@ impl PdfCraftApp {
             optimize_jobs: queue(&host, &wake, "pdfcraft-optimize"),
             scan_cleans: queue(&host, &wake, "pdfcraft-scan-clean"),
             export_jobs: queue(&host, &wake, "pdfcraft-export"),
+            image_extract: workflows::image_extract_ui::ImageExtractState::with_queue(queue(&host, &wake, "pdfcraft-image-extract")),
             font_scan: queue(&host, &wake, "pdfcraft-font-scan"),
             print_tasks: print_ui::PrintTasks::new(host.jobs_shared().clone(), wake.clone()),
             host,
@@ -916,6 +917,7 @@ impl PdfCraftApp {
         self.apply_text_of_put_down_tool(ctx);
         self.process_pending_edits(ctx);
         self.poll_export();
+        self.poll_image_extract(ctx);
         self.auto_ocr_scanned_page(ctx);
         self.poll_ocr(ctx);
         self.poll_optimize();

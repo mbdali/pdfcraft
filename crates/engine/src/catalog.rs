@@ -505,6 +505,15 @@ pub static TOOL_GROUPS: &[ToolGroup] = &[
         }],
     },
     ToolGroup {
+        id: "image_extract",
+        label: "Pages to images",
+        icon: "image-plus",
+        hue: BLUE,
+        badge: None,
+        availability: Ready,
+        sections: &[ToolSection { title: "Extract", items: &[item("Pages to images", "image-plus", "export.image_extract", Ready)] }],
+    },
+    ToolGroup {
         id: "search_index",
         label: "Add search index",
         icon: "file-search",
@@ -561,7 +570,7 @@ pub struct ToolCategory {
 }
 
 pub static TOOL_CATEGORIES: &[ToolCategory] = &[
-    ToolCategory { label: "Create & Edit", groups: &["create", "edit", "export", "combine", "organize", "scan", "compress"] },
+    ToolCategory { label: "Create & Edit", groups: &["create", "edit", "export", "combine", "organize", "scan", "compress", "image_extract"] },
     ToolCategory { label: "Review & Compare", groups: &["comment", "stamp", "compare", "measure"] },
     ToolCategory { label: "Forms & Signatures", groups: &["fill_sign", "form", "certificate"] },
     ToolCategory { label: "Protect & Standardize", groups: &["protect", "redact", "accessibility", "standards", "print_production"] },
